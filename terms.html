@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Terms — MintCrawl</title>
+<meta name="description" content="MintCrawl terms: acceptable use, credits, manual payment activation, refunds and liability.">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MintCrawl">
+<meta property="og:title" content="Terms — MintCrawl">
+<meta property="og:description" content="MintCrawl terms: acceptable use, credits, manual payment activation, refunds and liability.">
+<meta property="og:image" content="https://mintcrawl.pages.dev/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<script>(function(){var t=localStorage.getItem("mintcrawl-theme");if(!t)t=window.matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.dataset.theme=t;})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+
+</head>
+<body>
+<div class="leaf-glow" aria-hidden="true"></div>
+<header class="nav">
+  <a class="brand" href="index.html" aria-label="MintCrawl home">
+    <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M16 27c0-7 0-12 0-17" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" fill="none"/><path d="M16 15C16 9 12 5.5 5.5 5c.4 6.8 3.8 10.4 10.5 10Z" fill="currentColor" opacity=".55"/><path d="M16 12c0-5.4 3.4-8.6 9.5-9-.3 6-3.3 9.2-9.5 9Z" fill="currentColor"/></svg></span>
+    <span class="brand-name">Mint<em>Crawl</em></span>
+  </a>
+  <nav class="nav-links" aria-label="Main">
+    <a href="tools.html">Tools</a>
+    <a href="use-cases.html">Use cases</a>
+    <a href="docs.html">Developers</a>
+    <a href="pricing.html">Pricing</a>
+    <a href="faq.html">FAQ</a>
+    <a href="contact.html">Ask a question</a>
+  </nav>
+  <div class="nav-actions">
+    <button id="themeToggle" class="icon-btn" type="button" aria-label="Toggle light and dark theme">◐</button>
+    <a class="btn btn-ghost" href="https://github.com/moinul-dev/mintcrawl" target="_blank" rel="noopener">GitHub</a>
+    <a class="btn btn-ghost" id="navAuth" href="login.html">Log in</a>
+    <a class="btn btn-solid" href="index.html#playground">Try it free</a>
+  </div>
+</header>
+<main>
+<section class="section page-hero"><p class="eyebrow">Terms</p><h1 class="page-title">Fair rules,<br>both ways.</h1><p class="section-sub">Last updated 26 December 2026.</p></section>
+<section class="section tight prose">
+<h2>The service</h2><p>MintCrawl fetches public web pages and returns clean data via API, playground and MCP. Plans include monthly credits; unused credits do not roll over. We may adjust limits to keep the service healthy and will say so on the Pricing page.</p>
+<h2>Acceptable use</h2><ul>
+<li>Only scrape content you have the right to use; respect each site's terms and robots.txt.</li>
+<li>No bypassing logins, paywalls or anti-bot systems; no credential stuffing or SSRF probing.</li>
+<li>Email extraction is for publicly listed contacts, one page at a time — no spam, no bulk harvesting.</li>
+<li>Don't resell raw API access or share keys publicly; revoke leaked keys from your dashboard.</li></ul>
+<h2>Payments</h2><p>Paid plans are activated manually after payment verification, usually within 24 hours, and run 30 days with no auto-renewal. USDT must be sent on BEP20 only — other networks cannot be recovered. If we cannot activate your plan, we refund via the original method where possible.</p>
+<h2>Availability &amp; liability</h2><p>MintCrawl runs on free-tier edge infrastructure and is provided “as is” without uptime guarantees. To the extent allowed by law, our liability is limited to the amount you paid in the last 30 days.</p>
+<h2>Changes</h2><p>We may update these terms; the date above changes when we do. Continuing to use MintCrawl means accepting the current version.</p>
+</section>
+</main>
+<footer class="footer">
+  <div class="footer-brand">
+    <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M16 27c0-7 0-12 0-17" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" fill="none"/><path d="M16 15C16 9 12 5.5 5.5 5c.4 6.8 3.8 10.4 10.5 10Z" fill="currentColor" opacity=".55"/><path d="M16 12c0-5.4 3.4-8.6 9.5-9-.3 6-3.3 9.2-9.5 9Z" fill="currentColor"/></svg></span>
+    <div><strong>MintCrawl</strong><p>Any website. Clean data.</p></div>
+  </div>
+  <nav class="footer-links" aria-label="Footer">
+    <a href="tools.html">Tools</a><a href="use-cases.html">Use cases</a><a href="docs.html">Developers</a>
+    <a href="pricing.html">Pricing</a><a href="faq.html">FAQ</a><a href="contact.html">Ask a question</a>
+    <a href="privacy.html">Privacy</a><a href="terms.html">Terms</a>
+    <a href="https://github.com/moinul-dev/mintcrawl" target="_blank" rel="noopener">GitHub</a>
+  </nav>
+  <p class="footer-note">Built by <a href="https://moinul-studio.pages.dev" target="_blank" rel="noopener">Moinul Islam</a>. MintCrawl reads public pages only and respects robots.txt. Only scrape content you have the right to use.</p>
+</footer>
+<script src="app.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Developers — API & MCP docs — MintCrawl</title>
+<meta name="description" content="MintCrawl API reference: scrape, search, map, crawl, email, extract, batch endpoints, credits, and MCP setup for Claude Code, Cursor and ChatGPT.">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MintCrawl">
+<meta property="og:title" content="Developers — API & MCP docs — MintCrawl">
+<meta property="og:description" content="MintCrawl API reference: scrape, search, map, crawl, email, extract, batch endpoints, credits, and MCP setup for Claude Code, Cursor and ChatGPT.">
+<meta property="og:image" content="https://mintcrawl.pages.dev/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<script>(function(){var t=localStorage.getItem("mintcrawl-theme");if(!t)t=window.matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.dataset.theme=t;})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+
+</head>
+<body>
+<div class="leaf-glow" aria-hidden="true"></div>
+<header class="nav">
+  <a class="brand" href="index.html" aria-label="MintCrawl home">
+    <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M16 27c0-7 0-12 0-17" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" fill="none"/><path d="M16 15C16 9 12 5.5 5.5 5c.4 6.8 3.8 10.4 10.5 10Z" fill="currentColor" opacity=".55"/><path d="M16 12c0-5.4 3.4-8.6 9.5-9-.3 6-3.3 9.2-9.5 9Z" fill="currentColor"/></svg></span>
+    <span class="brand-name">Mint<em>Crawl</em></span>
+  </a>
+  <nav class="nav-links" aria-label="Main">
+    <a href="tools.html">Tools</a>
+    <a href="use-cases.html">Use cases</a>
+    <a href="docs.html">Developers</a>
+    <a href="pricing.html">Pricing</a>
+    <a href="faq.html">FAQ</a>
+    <a href="contact.html">Ask a question</a>
+  </nav>
+  <div class="nav-actions">
+    <button id="themeToggle" class="icon-btn" type="button" aria-label="Toggle light and dark theme">◐</button>
+    <a class="btn btn-ghost" href="https://github.com/moinul-dev/mintcrawl" target="_blank" rel="noopener">GitHub</a>
+    <a class="btn btn-ghost" id="navAuth" href="login.html">Log in</a>
+    <a class="btn btn-solid" href="index.html#playground">Try it free</a>
+  </div>
+</header>
+<main>
+<section class="section page-hero"><p class="eyebrow">Developers</p><h1 class="page-title">API &amp; MCP<br>reference.</h1><p class="section-sub">One base URL, JSON in, JSON out. Anonymous calls work with small limits; an API key unlocks your plan's credits and caps.</p></section>
+<section class="section tight prose">
+<h2>Base URL &amp; auth</h2>
+<pre class="code-block static"><code>https://mintcrawl.pages.dev
+
+# Optional but recommended — your API key from the dashboard:
+Authorization: Bearer mc_live_…</code></pre>
+<p>Credits: scrape / extract / email = 1, map = 2, search = 5, batch = 1 per URL, crawl = 1 per page.
+Free accounts get 500 credits/month, Starter 5,000, Pro 25,000. Responses include
+<code>creditsCharged</code> and <code>creditsLeft</code> when a key is used.
+Rate limit: 20 requests/minute per IP (crawl and batch count as 5).</p>
+
+<h2>Endpoints</h2>
+<div class="api-table-wrap"><table class="api-table">
+<thead><tr><th>Endpoint</th><th>Body</th><th>Returns</th></tr></thead><tbody>
+<tr><td><code>POST /api/scrape</code></td><td><code>{url}</code></td><td>Markdown (≤30k chars), text, title, description, metadata, links, wordCount</td></tr>
+<tr><td><code>POST /api/search</code></td><td><code>{query, limit?}</code></td><td>Results with title, url, snippet, publishedDate</td></tr>
+<tr><td><code>POST /api/map</code></td><td><code>{url, limit?}</code></td><td>Same-domain URLs from sitemap + homepage (robots respected)</td></tr>
+<tr><td><code>POST /api/crawl</code></td><td><code>{url, limit?}</code></td><td>Per-page title + Markdown, breadth-first (robots respected)</td></tr>
+<tr><td><code>POST /api/email</code></td><td><code>{url}</code></td><td>Publicly listed emails on that page</td></tr>
+<tr><td><code>POST /api/extract</code></td><td><code>{url}</code></td><td>Headings, images, links, socials, emails, phones, metadata</td></tr>
+<tr><td><code>POST /api/batch</code></td><td><code>{urls: [...]}</code></td><td>Per-URL scrape results, partial failures reported</td></tr>
+<tr><td><code>GET /api/health</code></td><td>—</td><td>Service status, plans, limits</td></tr>
+<tr><td><code>POST /mcp</code></td><td>JSON-RPC</td><td>MCP tools for AI assistants</td></tr>
+</tbody></table></div>
+<p>Plan caps — crawl pages: anonymous 5 · free 10 · Starter 25 · Pro 50.
+Batch URLs: 3 · 10 · 25 · 50. Map URLs: 100 · 500 · 1,000 · 1,000.</p>
+
+<h2>Examples</h2>
+<div class="code-card"><div class="code-tabs">
+<button class="code-tab active" data-code="d-curl">cURL</button>
+<button class="code-tab" data-code="d-python">Python</button>
+<button class="code-tab" data-code="d-node">Node.js</button></div>
+<button class="mini-btn copy-code" type="button">Copy</button>
+<pre class="code-block" id="d-curl"><code>curl -X POST https://mintcrawl.pages.dev/api/scrape \
+  -H "Content-Type: application/json" \
+  -H "Authorization: Bearer mc_live_YOUR_KEY" \
+  -d '{"url": "https://en.wikipedia.org/wiki/Web_scraping"}'</code></pre>
+<pre class="code-block" id="d-python" hidden><code>import requests
+
+headers = {"Authorization": "Bearer mc_live_YOUR_KEY"}
+r = requests.post("https://mintcrawl.pages.dev/api/crawl",
+                  json={"url": "https://docs.example.com", "limit": 10},
+                  headers=headers)
+for page in r.json()["pages"]:
+    print(page["title"], page["url"])</code></pre>
+<pre class="code-block" id="d-node" hidden><code>const res = await fetch("https://mintcrawl.pages.dev/api/search", {
+  method: "POST",
+  headers: {
+    "Content-Type": "application/json",
+    "Authorization": "Bearer mc_live_YOUR_KEY",
+  },
+  body: JSON.stringify({ query: "best markdown parsers", limit: 8 }),
+});
+const data = await res.json();
+console.log(data.results.map(r =&gt; r.url));</code></pre></div>
+
+<h2 id="mcp">MCP server</h2>
+<p>Remote Streamable-HTTP MCP at <code>https://mintcrawl.pages.dev/mcp</code> with tools
+<code>mintcrawl_scrape</code>, <code>mintcrawl_search</code>, <code>mintcrawl_map</code>,
+<code>mintcrawl_crawl</code>, <code>mintcrawl_email</code>, <code>mintcrawl_extract</code>,
+<code>mintcrawl_batch</code>. Keyless use works with anonymous limits; add your API key as a
+Bearer header for plan limits.</p>
+<div class="code-card"><div class="code-tabs">
+<button class="code-tab active" data-code="d-claude">Claude Code</button>
+<button class="code-tab" data-code="d-cursor">Cursor / VS Code</button>
+<button class="code-tab" data-code="d-chatgpt">ChatGPT</button></div>
+<button class="mini-btn copy-code" type="button">Copy</button>
+<pre class="code-block" id="d-claude"><code># Keyless (small free limits)
+claude mcp add --transport http mintcrawl https://mintcrawl.pages.dev/mcp
+
+# With your API key (plan limits + credits)
+claude mcp add --transport http mintcrawl https://mintcrawl.pages.dev/mcp \
+  --header "Authorization: Bearer mc_live_YOUR_KEY"</code></pre>
+<pre class="code-block" id="d-cursor" hidden><code>{
+  "mcpServers": {
+    "mintcrawl": {
+      "url": "https://mintcrawl.pages.dev/mcp",
+      "headers": { "Authorization": "Bearer mc_live_YOUR_KEY" }
+    }
+  }
+}</code></pre>
+<pre class="code-block" id="d-chatgpt" hidden><code>In ChatGPT, add a custom connector / MCP server with URL:
+
+  https://mintcrawl.pages.dev/mcp
+
+If your client supports custom headers, add:
+  Authorization: Bearer mc_live_YOUR_KEY
+
+Then ask: "Use MintCrawl to scrape this page and summarise it."</code></pre></div>
+
+<h2>Errors &amp; honest limits</h2>
+<p>Errors are JSON: <code>{success:false, error:{code, message}}</code> with a matching HTTP status
+(400 bad input, 402 out of credits, 403 robots-disallowed, 429 rate limit, 502/504 upstream trouble,
+503 search not yet activated).</p>
+<ul>
+<li>Server-rendered HTML only — no JavaScript rendering, no login/paywall bypass, no proxy rotation.</li>
+<li>Only public http/https URLs on standard ports; private/metadata addresses are blocked (SSRF guard).</li>
+<li>Responses capped at 2&nbsp;MB per page; crawl/map honour robots.txt.</li>
+<li>Email extraction is single-page and public-listings only.</li>
+</ul>
+</section>
+
+</main>
+<footer class="footer">
+  <div class="footer-brand">
+    <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M16 27c0-7 0-12 0-17" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" fill="none"/><path d="M16 15C16 9 12 5.5 5.5 5c.4 6.8 3.8 10.4 10.5 10Z" fill="currentColor" opacity=".55"/><path d="M16 12c0-5.4 3.4-8.6 9.5-9-.3 6-3.3 9.2-9.5 9Z" fill="currentColor"/></svg></span>
+    <div><strong>MintCrawl</strong><p>Any website. Clean data.</p></div>
+  </div>
+  <nav class="footer-links" aria-label="Footer">
+    <a href="tools.html">Tools</a><a href="use-cases.html">Use cases</a><a href="docs.html">Developers</a>
+    <a href="pricing.html">Pricing</a><a href="faq.html">FAQ</a><a href="contact.html">Ask a question</a>
+    <a href="privacy.html">Privacy</a><a href="terms.html">Terms</a>
+    <a href="https://github.com/moinul-dev/mintcrawl" target="_blank" rel="noopener">GitHub</a>
+  </nav>
+  <p class="footer-note">Built by <a href="https://moinul-studio.pages.dev" target="_blank" rel="noopener">Moinul Islam</a>. MintCrawl reads public pages only and respects robots.txt. Only scrape content you have the right to use.</p>
+</footer>
+<script src="app.js"></script>
+
+</body>
+</html>

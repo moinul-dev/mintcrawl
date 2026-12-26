@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /mcp
+Disallow: /admin.html
+Disallow: /dashboard.html
+Disallow: /login.html
+
+Sitemap: https://mintcrawl.pages.dev/sitemap.xml

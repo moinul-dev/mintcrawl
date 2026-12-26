@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Log in — MintCrawl</title>
+<meta name="description" content="Log in or create a free MintCrawl account: 500 credits/month, API keys, dashboard.">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MintCrawl">
+<meta property="og:title" content="Log in — MintCrawl">
+<meta property="og:description" content="Log in or create a free MintCrawl account: 500 credits/month, API keys, dashboard.">
+<meta property="og:image" content="https://mintcrawl.pages.dev/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<script>(function(){var t=localStorage.getItem("mintcrawl-theme");if(!t)t=window.matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.dataset.theme=t;})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+
+</head>
+<body>
+<div class="leaf-glow" aria-hidden="true"></div>
+<header class="nav">
+  <a class="brand" href="index.html" aria-label="MintCrawl home">
+    <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M16 27c0-7 0-12 0-17" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" fill="none"/><path d="M16 15C16 9 12 5.5 5.5 5c.4 6.8 3.8 10.4 10.5 10Z" fill="currentColor" opacity=".55"/><path d="M16 12c0-5.4 3.4-8.6 9.5-9-.3 6-3.3 9.2-9.5 9Z" fill="currentColor"/></svg></span>
+    <span class="brand-name">Mint<em>Crawl</em></span>
+  </a>
+  <nav class="nav-links" aria-label="Main">
+    <a href="tools.html">Tools</a>
+    <a href="use-cases.html">Use cases</a>
+    <a href="docs.html">Developers</a>
+    <a href="pricing.html">Pricing</a>
+    <a href="faq.html">FAQ</a>
+    <a href="contact.html">Ask a question</a>
+  </nav>
+  <div class="nav-actions">
+    <button id="themeToggle" class="icon-btn" type="button" aria-label="Toggle light and dark theme">◐</button>
+    <a class="btn btn-ghost" href="https://github.com/moinul-dev/mintcrawl" target="_blank" rel="noopener">GitHub</a>
+    <a class="btn btn-ghost" id="navAuth" href="login.html">Log in</a>
+    <a class="btn btn-solid" href="index.html#playground">Try it free</a>
+  </div>
+</header>
+<main>
+<section class="section page-hero"><p class="eyebrow">Account</p><h1 class="page-title">Welcome to<br>the mint patch.</h1><p class="section-sub">Free account = 500 credits/month, API keys and a dashboard. No card, ever, for Free.</p></section>
+<section class="section tight">
+<div class="form-card">
+  <div class="pg-tabs" role="tablist">
+    <button class="pg-tab active" id="tabLogin" type="button">Log in</button>
+    <button class="pg-tab" id="tabRegister" type="button">Create account</button>
+    <button class="pg-tab" id="tabForgot" type="button">Forgot password</button>
+  </div>
+  <form id="authForm">
+    <label class="field">Email <input id="aEmail" type="email" required autocomplete="email" placeholder="you@example.com"></label>
+    <label class="field" id="pwField">Password <input id="aPassword" type="password" autocomplete="current-password" placeholder="At least 10 characters"></label>
+    <label class="field" id="pw2Field" hidden>New password <input id="aPassword2" type="password" autocomplete="new-password" placeholder="At least 10 characters"></label>
+    <button class="btn btn-solid" type="submit" id="authSubmit">Log in</button>
+    <p class="form-msg" id="authMsg" role="status"></p>
+    <p class="fine-print" id="authNote">Sessions last 30 days on this device. Passwords are hashed with PBKDF2 — we never see them.</p>
+  </form>
+</div>
+</section>
+
+</main>
+<footer class="footer">
+  <div class="footer-brand">
+    <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M16 27c0-7 0-12 0-17" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" fill="none"/><path d="M16 15C16 9 12 5.5 5.5 5c.4 6.8 3.8 10.4 10.5 10Z" fill="currentColor" opacity=".55"/><path d="M16 12c0-5.4 3.4-8.6 9.5-9-.3 6-3.3 9.2-9.5 9Z" fill="currentColor"/></svg></span>
+    <div><strong>MintCrawl</strong><p>Any website. Clean data.</p></div>
+  </div>
+  <nav class="footer-links" aria-label="Footer">
+    <a href="tools.html">Tools</a><a href="use-cases.html">Use cases</a><a href="docs.html">Developers</a>
+    <a href="pricing.html">Pricing</a><a href="faq.html">FAQ</a><a href="contact.html">Ask a question</a>
+    <a href="privacy.html">Privacy</a><a href="terms.html">Terms</a>
+    <a href="https://github.com/moinul-dev/mintcrawl" target="_blank" rel="noopener">GitHub</a>
+  </nav>
+  <p class="footer-note">Built by <a href="https://moinul-studio.pages.dev" target="_blank" rel="noopener">Moinul Islam</a>. MintCrawl reads public pages only and respects robots.txt. Only scrape content you have the right to use.</p>
+</footer>
+<script src="app.js"></script>
+<script>
+(function(){
+  var mode="login";
+  var resetToken=new URLSearchParams(location.search).get("reset");
+  var tabs={login:document.getElementById("tabLogin"),register:document.getElementById("tabRegister"),forgot:document.getElementById("tabForgot")};
+  var pw=document.getElementById("pwField"),pw2=document.getElementById("pw2Field"),
+      submit=document.getElementById("authSubmit"),msg=document.getElementById("authMsg"),
+      note=document.getElementById("authNote");
+  function setMode(m){
+    mode=m;
+    Object.keys(tabs).forEach(function(k){tabs[k].classList.toggle("active",k===m);});
+    pw.hidden=(m==="forgot"||m==="reset");
+    pw2.hidden=(m!=="reset");
+    submit.textContent={login:"Log in",register:"Create free account",forgot:"Request reset link",reset:"Set new password"}[m];
+    if(m==="forgot")note.textContent="We send reset links manually, usually within 24 hours. The link works once and expires in 1 hour.";
+    if(m==="reset")note.textContent="Choose a new password for your account.";
+    msg.textContent="";
+  }
+  tabs.login.addEventListener("click",function(){setMode("login");});
+  tabs.register.addEventListener("click",function(){setMode("register");});
+  tabs.forgot.addEventListener("click",function(){setMode("forgot");});
+  if(resetToken)setMode("reset");
+  fetch("/api/auth/me").then(function(r){return r.json();}).then(function(d){
+    if(d.user&&!resetToken)location.href="dashboard.html";
+  }).catch(function(){});
+  document.getElementById("authForm").addEventListener("submit",function(e){
+    e.preventDefault();
+    var email=document.getElementById("aEmail").value;
+    var body={email:email};
+    if(mode==="login"||mode==="register")body.password=document.getElementById("aPassword").value;
+    if(mode==="reset"){body.token=resetToken;body.password=document.getElementById("aPassword2").value;}
+    msg.textContent="Working…";
+    fetch("/api/auth/"+mode,{method:"POST",headers:{"Content-Type":"application/json","x-mc-client":"web"},body:JSON.stringify(body)})
+    .then(function(r){return r.json().then(function(d){return{ok:r.ok,d:d};});})
+    .then(function(res){
+      if(!res.ok){msg.textContent="⚠ "+((res.d.error&&res.d.error.message)||"Failed.");return;}
+      if(mode==="forgot"||mode==="reset"){msg.textContent="✓ "+res.d.message;if(mode==="reset")setTimeout(function(){setMode("login");},1200);return;}
+      location.href="dashboard.html";
+    }).catch(function(){msg.textContent="⚠ Network error. Try again.";});
+  });
+})();
+</script>
+</body>
+</html>

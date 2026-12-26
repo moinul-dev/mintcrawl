@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Privacy — MintCrawl</title>
+<meta name="description" content="MintCrawl privacy: what account, usage, payment and contact data is stored, and your choices.">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MintCrawl">
+<meta property="og:title" content="Privacy — MintCrawl">
+<meta property="og:description" content="MintCrawl privacy: what account, usage, payment and contact data is stored, and your choices.">
+<meta property="og:image" content="https://mintcrawl.pages.dev/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<script>(function(){var t=localStorage.getItem("mintcrawl-theme");if(!t)t=window.matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.dataset.theme=t;})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+
+</head>
+<body>
+<div class="leaf-glow" aria-hidden="true"></div>
+<header class="nav">
+  <a class="brand" href="index.html" aria-label="MintCrawl home">
+    <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M16 27c0-7 0-12 0-17" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" fill="none"/><path d="M16 15C16 9 12 5.5 5.5 5c.4 6.8 3.8 10.4 10.5 10Z" fill="currentColor" opacity=".55"/><path d="M16 12c0-5.4 3.4-8.6 9.5-9-.3 6-3.3 9.2-9.5 9Z" fill="currentColor"/></svg></span>
+    <span class="brand-name">Mint<em>Crawl</em></span>
+  </a>
+  <nav class="nav-links" aria-label="Main">
+    <a href="tools.html">Tools</a>
+    <a href="use-cases.html">Use cases</a>
+    <a href="docs.html">Developers</a>
+    <a href="pricing.html">Pricing</a>
+    <a href="faq.html">FAQ</a>
+    <a href="contact.html">Ask a question</a>
+  </nav>
+  <div class="nav-actions">
+    <button id="themeToggle" class="icon-btn" type="button" aria-label="Toggle light and dark theme">◐</button>
+    <a class="btn btn-ghost" href="https://github.com/moinul-dev/mintcrawl" target="_blank" rel="noopener">GitHub</a>
+    <a class="btn btn-ghost" id="navAuth" href="login.html">Log in</a>
+    <a class="btn btn-solid" href="index.html#playground">Try it free</a>
+  </div>
+</header>
+<main>
+<section class="section page-hero"><p class="eyebrow">Privacy</p><h1 class="page-title">What we store,<br>in plain words.</h1><p class="section-sub">Last updated 26 December 2026.</p></section>
+<section class="section tight prose">
+<h2>Accounts</h2><p>If you create an account we store your email, a salted PBKDF2 hash of your password (never the password), your plan, monthly credit usage, recent usage history (tool, target URL/query, time), and hashes of your API keys. Session cookies are HttpOnly and store only a hashed token server-side.</p>
+<h2>API use</h2><p>URLs and queries you send are fetched/searched to produce your result. Search queries go to our search provider (Exa or Tavily) to get results. We do not sell your data or show ads. Anonymous use is rate-limited by IP in memory only.</p>
+<h2>Payments &amp; contact</h2><p>Payment claims store the method, transaction ID and sender detail you submit, so we can verify and activate your plan. Contact-form messages are stored so we can reply.</p>
+<h2>Cookies &amp; local storage</h2><p>One session cookie when logged in, and your theme choice in local storage. No tracking or advertising cookies.</p>
+<h2>Your choices</h2><p>Ask via the contact page to export or delete your account data. Deleting an account removes its keys, usage and history.</p>
+</section>
+</main>
+<footer class="footer">
+  <div class="footer-brand">
+    <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M16 27c0-7 0-12 0-17" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" fill="none"/><path d="M16 15C16 9 12 5.5 5.5 5c.4 6.8 3.8 10.4 10.5 10Z" fill="currentColor" opacity=".55"/><path d="M16 12c0-5.4 3.4-8.6 9.5-9-.3 6-3.3 9.2-9.5 9Z" fill="currentColor"/></svg></span>
+    <div><strong>MintCrawl</strong><p>Any website. Clean data.</p></div>
+  </div>
+  <nav class="footer-links" aria-label="Footer">
+    <a href="tools.html">Tools</a><a href="use-cases.html">Use cases</a><a href="docs.html">Developers</a>
+    <a href="pricing.html">Pricing</a><a href="faq.html">FAQ</a><a href="contact.html">Ask a question</a>
+    <a href="privacy.html">Privacy</a><a href="terms.html">Terms</a>
+    <a href="https://github.com/moinul-dev/mintcrawl" target="_blank" rel="noopener">GitHub</a>
+  </nav>
+  <p class="footer-note">Built by <a href="https://moinul-studio.pages.dev" target="_blank" rel="noopener">Moinul Islam</a>. MintCrawl reads public pages only and respects robots.txt. Only scrape content you have the right to use.</p>
+</footer>
+<script src="app.js"></script>
+
+</body>
+</html>

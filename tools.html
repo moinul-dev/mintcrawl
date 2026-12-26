@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tools — MintCrawl</title>
+<meta name="description" content="MintCrawl tools: scrape, search, map, crawl, email extraction, structured extract and batch scrape — one API call each.">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MintCrawl">
+<meta property="og:title" content="Tools — MintCrawl">
+<meta property="og:description" content="MintCrawl tools: scrape, search, map, crawl, email extraction, structured extract and batch scrape — one API call each.">
+<meta property="og:image" content="https://mintcrawl.pages.dev/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<script>(function(){var t=localStorage.getItem("mintcrawl-theme");if(!t)t=window.matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.dataset.theme=t;})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+
+</head>
+<body>
+<div class="leaf-glow" aria-hidden="true"></div>
+<header class="nav">
+  <a class="brand" href="index.html" aria-label="MintCrawl home">
+    <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M16 27c0-7 0-12 0-17" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" fill="none"/><path d="M16 15C16 9 12 5.5 5.5 5c.4 6.8 3.8 10.4 10.5 10Z" fill="currentColor" opacity=".55"/><path d="M16 12c0-5.4 3.4-8.6 9.5-9-.3 6-3.3 9.2-9.5 9Z" fill="currentColor"/></svg></span>
+    <span class="brand-name">Mint<em>Crawl</em></span>
+  </a>
+  <nav class="nav-links" aria-label="Main">
+    <a href="tools.html">Tools</a>
+    <a href="use-cases.html">Use cases</a>
+    <a href="docs.html">Developers</a>
+    <a href="pricing.html">Pricing</a>
+    <a href="faq.html">FAQ</a>
+    <a href="contact.html">Ask a question</a>
+  </nav>
+  <div class="nav-actions">
+    <button id="themeToggle" class="icon-btn" type="button" aria-label="Toggle light and dark theme">◐</button>
+    <a class="btn btn-ghost" href="https://github.com/moinul-dev/mintcrawl" target="_blank" rel="noopener">GitHub</a>
+    <a class="btn btn-ghost" id="navAuth" href="login.html">Log in</a>
+    <a class="btn btn-solid" href="index.html#playground">Try it free</a>
+  </div>
+</header>
+<main>
+<section class="section page-hero"><p class="eyebrow">Tools</p><h1 class="page-title">Seven ways to<br>pick a page clean.</h1><p class="section-sub">Every tool is one API call and one MCP tool. Try each in the playground — no account needed for a first taste.</p></section>
+<section class="section tight"><div class="bento">
+  <article class="card card-wide"><div class="card-icon">⛏</div><h3>Scrape</h3>
+    <p>One URL in, clean Markdown out — headings, lists, tables, code and links preserved; menus, footers and cookie banners stripped. Includes title, description, Open Graph metadata, internal/external links and word count.</p>
+    <p><code>POST /api/scrape</code> · 1 credit</p><a class="btn btn-ghost" href="index.html?tool=scrape#playground">Try Scrape →</a></article>
+  <article class="card"><div class="card-icon">🔎</div><h3>Search</h3>
+    <p>Web search with titles, URLs and readable snippets, powered by a real search provider. Results are cached briefly to protect the free quota.</p>
+    <p><code>POST /api/search</code> · 5 credits</p><a class="btn btn-ghost" href="index.html?tool=search#playground">Try Search →</a></article>
+  <article class="card"><div class="card-icon">🗺</div><h3>Map</h3>
+    <p>Discover a site's URLs from its sitemap.xml (including sitemap indexes) and homepage links. Same domain only, robots.txt respected, up to 1,000 URLs on paid plans.</p>
+    <p><code>POST /api/map</code> · 2 credits</p><a class="btn btn-ghost" href="index.html?tool=map#playground">Try Map →</a></article>
+  <article class="card"><div class="card-icon">🕸</div><h3>Crawl</h3>
+    <p>Breadth-first crawl that scrapes every page it visits and skips anything robots.txt disallows. 5 pages anonymous, 10 free, 25 Starter, 50 Pro.</p>
+    <p><code>POST /api/crawl</code> · 1 credit/page</p><a class="btn btn-ghost" href="index.html?tool=crawl#playground">Try Crawl →</a></article>
+  <article class="card"><div class="card-icon">✉</div><h3>Email</h3>
+    <p>Find email addresses a page publicly lists — in its text and mailto links. One page at a time by design; there is no bulk harvesting mode.</p>
+    <p><code>POST /api/email</code> · 1 credit</p><a class="btn btn-ghost" href="index.html?tool=email#playground">Try Email →</a></article>
+  <article class="card"><div class="card-icon">🧩</div><h3>Extract</h3>
+    <p>Deterministic structured JSON from one page: headings, images, links, social profiles, emails, phone numbers and metadata. No AI guessing — what is on the page is what you get.</p>
+    <p><code>POST /api/extract</code> · 1 credit</p><a class="btn btn-ghost" href="index.html?tool=extract#playground">Try Extract →</a></article>
+  <article class="card card-wide"><div class="card-icon">📦</div><h3>Batch scrape</h3>
+    <p>Send many URLs, get every page back in one response — partial failures are reported per URL instead of sinking the whole batch. 3 URLs anonymous, 10 free, 25 Starter, 50 Pro.</p>
+    <p><code>POST /api/batch</code> · 1 credit/URL</p><a class="btn btn-ghost" href="index.html?tool=batch#playground">Try Batch →</a></article>
+  <article class="card card-honest"><div class="card-icon">📄</div><h3>PDF parse <span class="soon-badge">coming soon</span></h3>
+    <p>Turning PDFs into Markdown needs a real parser, not a regex and a prayer. It's on the roadmap; until it works properly we won't pretend it exists.</p></article>
+</div></section>
+
+</main>
+<footer class="footer">
+  <div class="footer-brand">
+    <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M16 27c0-7 0-12 0-17" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" fill="none"/><path d="M16 15C16 9 12 5.5 5.5 5c.4 6.8 3.8 10.4 10.5 10Z" fill="currentColor" opacity=".55"/><path d="M16 12c0-5.4 3.4-8.6 9.5-9-.3 6-3.3 9.2-9.5 9Z" fill="currentColor"/></svg></span>
+    <div><strong>MintCrawl</strong><p>Any website. Clean data.</p></div>
+  </div>
+  <nav class="footer-links" aria-label="Footer">
+    <a href="tools.html">Tools</a><a href="use-cases.html">Use cases</a><a href="docs.html">Developers</a>
+    <a href="pricing.html">Pricing</a><a href="faq.html">FAQ</a><a href="contact.html">Ask a question</a>
+    <a href="privacy.html">Privacy</a><a href="terms.html">Terms</a>
+    <a href="https://github.com/moinul-dev/mintcrawl" target="_blank" rel="noopener">GitHub</a>
+  </nav>
+  <p class="footer-note">Built by <a href="https://moinul-studio.pages.dev" target="_blank" rel="noopener">Moinul Islam</a>. MintCrawl reads public pages only and respects robots.txt. Only scrape content you have the right to use.</p>
+</footer>
+<script src="app.js"></script>
+
+</body>
+</html>

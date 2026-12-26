@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pricing — MintCrawl</title>
+<meta name="description" content="MintCrawl pricing: Free 500 credits/month, Starter $9 (৳999) for 5,000, Pro $29 (৳2,999) for 25,000. Pay by bKash, Nagad, Rocket, Upay, Binance USDT BEP20 or Payoneer.">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MintCrawl">
+<meta property="og:title" content="Pricing — MintCrawl">
+<meta property="og:description" content="MintCrawl pricing: Free 500 credits/month, Starter $9 (৳999) for 5,000, Pro $29 (৳2,999) for 25,000. Pay by bKash, Nagad, Rocket, Upay, Binance USDT BEP20 or Payoneer.">
+<meta property="og:image" content="https://mintcrawl.pages.dev/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<script>(function(){var t=localStorage.getItem("mintcrawl-theme");if(!t)t=window.matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.dataset.theme=t;})();</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+
+</head>
+<body>
+<div class="leaf-glow" aria-hidden="true"></div>
+<header class="nav">
+  <a class="brand" href="index.html" aria-label="MintCrawl home">
+    <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M16 27c0-7 0-12 0-17" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" fill="none"/><path d="M16 15C16 9 12 5.5 5.5 5c.4 6.8 3.8 10.4 10.5 10Z" fill="currentColor" opacity=".55"/><path d="M16 12c0-5.4 3.4-8.6 9.5-9-.3 6-3.3 9.2-9.5 9Z" fill="currentColor"/></svg></span>
+    <span class="brand-name">Mint<em>Crawl</em></span>
+  </a>
+  <nav class="nav-links" aria-label="Main">
+    <a href="tools.html">Tools</a>
+    <a href="use-cases.html">Use cases</a>
+    <a href="docs.html">Developers</a>
+    <a href="pricing.html">Pricing</a>
+    <a href="faq.html">FAQ</a>
+    <a href="contact.html">Ask a question</a>
+  </nav>
+  <div class="nav-actions">
+    <button id="themeToggle" class="icon-btn" type="button" aria-label="Toggle light and dark theme">◐</button>
+    <a class="btn btn-ghost" href="https://github.com/moinul-dev/mintcrawl" target="_blank" rel="noopener">GitHub</a>
+    <a class="btn btn-ghost" id="navAuth" href="login.html">Log in</a>
+    <a class="btn btn-solid" href="index.html#playground">Try it free</a>
+  </div>
+</header>
+<main>
+<section class="section page-hero"><p class="eyebrow">Pricing</p><h1 class="page-title">Pay for credits,<br>not promises.</h1><p class="section-sub">Start free with 500 credits a month. Upgrade when you outgrow it — payment is manual and verified by a human, so activation usually lands within 24 hours.</p></section>
+<section class="section tight">
+<div class="pricing pricing-3">
+  <article class="price-card">
+    <p class="price-name">Free</p><p class="price"><span>$0</span> forever</p>
+    <ul><li>500 credits / month</li><li>All 7 tools + MCP server</li><li>Crawl 10 pages · Batch 10 URLs</li><li>Map 500 URLs</li><li>2 API keys</li><li>Dashboard + usage history</li></ul>
+    <a class="btn btn-ghost" href="login.html">Create free account</a>
+  </article>
+  <article class="price-card featured">
+    <p class="price-name">Starter</p><p class="price"><span>$9</span> /month · ৳999</p>
+    <ul><li>5,000 credits / month</li><li>All 7 tools + MCP server</li><li>Crawl 25 pages · Batch 25 URLs</li><li>Map 1,000 URLs</li><li>5 API keys</li><li>Priority support</li></ul>
+    <button class="btn btn-solid pay-plan-btn" data-plan="starter" type="button">Get Starter</button>
+  </article>
+  <article class="price-card">
+    <p class="price-name">Pro</p><p class="price"><span>$29</span> /month · ৳2,999</p>
+    <ul><li>25,000 credits / month</li><li>All 7 tools + MCP server</li><li>Crawl 50 pages · Batch 50 URLs</li><li>Map 1,000 URLs</li><li>10 API keys</li><li>Priority support</li></ul>
+    <button class="btn btn-ghost pay-plan-btn" data-plan="pro" type="button">Get Pro</button>
+  </article>
+</div>
+<p class="fine-print">Credit costs: scrape/extract/email 1 · map 2 · search 5 · batch 1/URL · crawl 1/page. Credits reset on the 1st of each month. No auto-renewal — you pay again only if you want another month.</p>
+
+<div class="pay-box" id="payBox">
+  <h2>Pay &amp; activate</h2>
+  <p id="payLoginNote">Log in first so we know which account to upgrade. <a href="login.html">Log in / create account →</a></p>
+  <div class="pay-grid">
+    <div>
+      <label class="field">Plan
+        <select id="payPlan"><option value="starter">Starter — $9 / ৳999</option><option value="pro">Pro — $29 / ৳2,999</option></select>
+      </label>
+      <label class="field">Payment method
+        <select id="payMethod">
+          <option value="bkash">bKash (Send Money)</option>
+          <option value="nagad">Nagad (Send Money)</option>
+          <option value="rocket">Rocket (Send Money)</option>
+          <option value="upay">Upay (Send Money)</option>
+          <option value="binance">Binance USDT (BEP20)</option>
+          <option value="payoneer">Payoneer (contact first)</option>
+        </select>
+      </label>
+      <div class="pay-instructions" id="payInstructions"></div>
+    </div>
+    <form id="payForm">
+      <label class="field">Transaction ID <input id="payTxid" required placeholder="e.g. 9HX7K2LMNP" autocomplete="off"></label>
+      <label class="field">Sender number / wallet (optional) <input id="paySender" placeholder="The number you sent from" autocomplete="off"></label>
+      <button class="btn btn-solid" type="submit" id="paySubmit">Submit payment claim</button>
+      <p class="fine-print">We verify manually and activate your plan usually within 24 hours. This is not an instant checkout — no card is charged here.</p>
+      <p class="form-msg" id="payMsg" role="status"></p>
+    </form>
+  </div>
+</div>
+</section>
+
+</main>
+<footer class="footer">
+  <div class="footer-brand">
+    <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M16 27c0-7 0-12 0-17" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" fill="none"/><path d="M16 15C16 9 12 5.5 5.5 5c.4 6.8 3.8 10.4 10.5 10Z" fill="currentColor" opacity=".55"/><path d="M16 12c0-5.4 3.4-8.6 9.5-9-.3 6-3.3 9.2-9.5 9Z" fill="currentColor"/></svg></span>
+    <div><strong>MintCrawl</strong><p>Any website. Clean data.</p></div>
+  </div>
+  <nav class="footer-links" aria-label="Footer">
+    <a href="tools.html">Tools</a><a href="use-cases.html">Use cases</a><a href="docs.html">Developers</a>
+    <a href="pricing.html">Pricing</a><a href="faq.html">FAQ</a><a href="contact.html">Ask a question</a>
+    <a href="privacy.html">Privacy</a><a href="terms.html">Terms</a>
+    <a href="https://github.com/moinul-dev/mintcrawl" target="_blank" rel="noopener">GitHub</a>
+  </nav>
+  <p class="footer-note">Built by <a href="https://moinul-studio.pages.dev" target="_blank" rel="noopener">Moinul Islam</a>. MintCrawl reads public pages only and respects robots.txt. Only scrape content you have the right to use.</p>
+</footer>
+<script src="app.js"></script>
+<script src="config.js"></script>
+<script>
+(function(){
+  var P = window.MINTCRAWL_PAYMENT || {};
+  var planSel=document.getElementById("payPlan"), methodSel=document.getElementById("payMethod"),
+      box=document.getElementById("payInstructions"), msg=document.getElementById("payMsg");
+  var PRICES={starter:{usd:9,bdt:999},pro:{usd:29,bdt:2999}};
+  function instructions(){
+    var plan=planSel.value, m=methodSel.value, price=PRICES[plan];
+    var html="";
+    if(m==="binance"){
+      html="<p>Send exactly <strong>"+price.usd+" USDT</strong> on the <strong>"+(P.binanceNetwork||"BEP20 (BNB Smart Chain)")+"</strong> network to:</p>"+
+        "<p><code class='pay-addr'>"+(P.binanceUsdtAddress||"")+"</code> <button type='button' class='mini-btn' id='copyAddr'>Copy</button></p>"+
+        "<p class='warn'>⚠ BEP20 network only. USDT sent on TRC20, ERC20 or any other network will be lost and cannot be refunded.</p>";
+    } else if(m==="payoneer"){
+      html="<p>Payoneer is contact-first: email us at <strong>"+(P.supportEmail||"")+"</strong> (or use the Ask a question page) with your MintCrawl account email and plan, and we'll send payment details. Don't send money before we reply.</p>";
+    } else {
+      var num={bkash:P.bkashNumber,nagad:P.nagadNumber,rocket:P.rocketNumber,upay:P.upayNumber}[m]||"";
+      var name={bkash:"bKash",nagad:"Nagad",rocket:"Rocket",upay:"Upay"}[m];
+      html="<p>Send Money <strong>৳"+price.bdt.toLocaleString()+"</strong> via "+name+" (personal) to:</p>"+
+        "<p><code class='pay-addr'>"+num+"</code> <button type='button' class='mini-btn' id='copyAddr'>Copy</button></p>"+
+        "<p>Use <strong>Send Money</strong> (not Payment), then paste the transaction ID in the form.</p>";
+    }
+    box.innerHTML=html;
+    var c=document.getElementById("copyAddr");
+    if(c)c.addEventListener("click",function(){navigator.clipboard.writeText(box.querySelector(".pay-addr").textContent);c.textContent="Copied ✓";});
+  }
+  planSel.addEventListener("change",instructions);
+  methodSel.addEventListener("change",instructions);
+  document.querySelectorAll(".pay-plan-btn").forEach(function(b){
+    b.addEventListener("click",function(){planSel.value=b.dataset.plan;instructions();
+      document.getElementById("payBox").scrollIntoView({behavior:"smooth"});});
+  });
+  var q=new URLSearchParams(location.search).get("plan");
+  if(q==="starter"||q==="pro")planSel.value=q;
+  instructions();
+  fetch("/api/auth/me").then(function(r){return r.json();}).then(function(d){
+    if(d.user)document.getElementById("payLoginNote").innerHTML="Upgrading account: <strong>"+d.user.email+"</strong> (current plan: "+d.user.planLabel+")";
+  }).catch(function(){});
+  document.getElementById("payForm").addEventListener("submit",function(e){
+    e.preventDefault();
+    msg.textContent="Submitting…";
+    fetch("/api/pay/submit",{method:"POST",headers:{"Content-Type":"application/json","x-mc-client":"web"},
+      body:JSON.stringify({plan:planSel.value,method:methodSel.value,
+        txid:document.getElementById("payTxid").value,sender:document.getElementById("paySender").value})})
+    .then(function(r){return r.json().then(function(d){return{ok:r.ok,d:d};});})
+    .then(function(res){
+      msg.textContent=res.ok?("✓ "+res.d.message):("⚠ "+((res.d.error&&res.d.error.message)||"Failed."));
+      if(res.ok)document.getElementById("payForm").reset();
+    }).catch(function(){msg.textContent="⚠ Network error. Try again.";});
+  });
+})();
+</script>
+</body>
+</html>
