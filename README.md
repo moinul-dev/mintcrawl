@@ -3,10 +3,10 @@
 **Any website. Clean data.**
 
 MintCrawl turns public web pages into clean Markdown your app or AI can use.
-Live at **https://mintcrawl.pages.dev** — playground, REST API and a remote
+Live at **https://mintcrawl.moinulstudio.xyz** — playground, REST API and a remote
 MCP server for Claude, ChatGPT, Cursor and any MCP client.
 
-**Portfolio:** https://moinul-studio.pages.dev · **More tools:** [TrioForge AI](https://trioforge-ai.pages.dev) — 3-agent AI SEO team (free audit), also an [Agensi agent skill](https://www.agensi.io/creators/moinul).
+**Portfolio:** https://moinulstudio.xyz · **More tools:** [TrioForge AI](https://trioforge.moinulstudio.xyz) — 3-agent AI SEO team (free audit), also an [Agensi agent skill](https://www.agensi.io/creators/moinul).
 
 ## Tools
 
@@ -29,7 +29,7 @@ search 5, batch 1/URL, crawl 1/page.
 ## Quick start
 
 ```bash
-curl -X POST https://mintcrawl.pages.dev/api/scrape \
+curl -X POST https://mintcrawl.moinulstudio.xyz/api/scrape \
   -H "Content-Type: application/json" \
   -H "Authorization: Bearer mc_live_YOUR_KEY" \
   -d '{"url": "https://en.wikipedia.org/wiki/Web_scraping"}'
@@ -37,11 +37,11 @@ curl -X POST https://mintcrawl.pages.dev/api/scrape \
 
 ```bash
 # MCP for Claude Code
-claude mcp add --transport http mintcrawl https://mintcrawl.pages.dev/mcp \
+claude mcp add --transport http mintcrawl https://mintcrawl.moinulstudio.xyz/mcp \
   --header "Authorization: Bearer mc_live_YOUR_KEY"
 ```
 
-Full reference: https://mintcrawl.pages.dev/docs.html
+Full reference: https://mintcrawl.moinulstudio.xyz/docs.html
 
 ## Honest limits
 
