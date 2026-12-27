@@ -6,6 +6,8 @@ MintCrawl turns public web pages into clean Markdown your app or AI can use.
 Live at **https://mintcrawl.pages.dev** — playground, REST API and a remote
 MCP server for Claude, ChatGPT, Cursor and any MCP client.
 
+**Portfolio:** https://moinul-studio.pages.dev · **More tools:** [TrioForge AI](https://trioforge-ai.pages.dev) — 3-agent AI SEO team (free audit), also an [Agensi agent skill](https://www.agensi.io/creators/moinul).
+
 ## Tools
 
 | Tool | Endpoint | What it does |

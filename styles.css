@@ -196,6 +196,7 @@ html[data-theme="light"] .pg-tab.active{color:#fff}
   display:flex;flex-wrap:wrap;gap:28px;align-items:flex-start;justify-content:space-between}
 .footer-brand{display:flex;gap:14px;align-items:center}
 .footer-brand p{margin:2px 0 0;color:var(--faint)}
+.footer-brand img{border-radius:9px;display:block}
 .footer-links{display:flex;gap:20px;flex-wrap:wrap}
 .footer-links a{color:var(--muted);text-decoration:none;font-weight:500}
 .footer-links a:hover{color:var(--mint2)}
