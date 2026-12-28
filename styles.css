@@ -273,3 +273,5 @@ html[data-theme="light"] .warn{color:#b3261e}
   .nav-actions{gap:7px}
   .icon-btn{width:34px;height:34px}
 }
+/*mobile-fix-batch4: keep Log in + Try it free fully on-screen at 320px*/
+@media (max-width:380px){.brand-name{display:none}.nav{gap:8px;padding:12px}.nav-actions{gap:6px}}
