@@ -3,7 +3,7 @@
 // Free tier, no key required. Fetches public server-rendered HTML only
 // (no headless browser, no anti-bot bypass, no proxy rotation).
 
-const UA = "MintCrawlBot/1.0 (+https://mintcrawl.pages.dev; public page extractor)";
+const UA = "MintCrawlBot/1.0 (+https://mintcrawl.moinulstudio.xyz; public page extractor)";
 const MAX_BYTES = 2 * 1024 * 1024; // 2 MB response cap
 const FETCH_TIMEOUT_MS = 9000;
 const RATE_LIMIT_PER_MIN = 20; // per IP, best effort (per-isolate memory)
@@ -1046,7 +1046,7 @@ async function handleAdmin(request, env, action) {
     if (!user) return fail(404, "not_found", "No account with that email.");
     const token = await makeResetToken(env, email);
     await env.MC_KV.delete("resetreq:" + email);
-    return json({ success: true, email, resetUrl: "https://mintcrawl.pages.dev/login.html?reset=" + token,
+    return json({ success: true, email, resetUrl: "https://mintcrawl.moinulstudio.xyz/login.html?reset=" + token,
       note: "Send this link to the user yourself. It works once and expires in 1 hour." });
   }
   if (action === "grant") { // owner comp: activate a plan without payment
@@ -1121,7 +1121,7 @@ async function runTool(env, who, name, args = {}) {
 async function handleMcp(request, env) {
   if (request.method === "GET")
     return json({ name: "MintCrawl MCP", transport: "streamable-http", endpoint: "/mcp",
-      tools: MCP_TOOLS.map((t) => t.name), docs: "https://mintcrawl.pages.dev/docs.html#mcp",
+      tools: MCP_TOOLS.map((t) => t.name), docs: "https://mintcrawl.moinulstudio.xyz/docs.html#mcp",
       auth: "Optional. Send Authorization: Bearer mc_live_… for plan limits; keyless use has small free limits." });
   if (request.method !== "POST") return fail(405, "method_not_allowed", "POST JSON-RPC to /mcp.");
   let msg;
@@ -1200,17 +1200,29 @@ export default {
           const who = await caller(request, env);
           return json(await runTool(env, who, tool, body));
         }
-        return fail(404, "not_found", "Unknown endpoint. See https://mintcrawl.pages.dev/docs.html");
+        return fail(404, "not_found", "Unknown endpoint. See https://mintcrawl.moinulstudio.xyz/docs.html");
       } catch (e) {
         return fail(e.status || 500, typeof e.code === "string" ? e.code : "internal_error",
           e.message || "Something went wrong.");
       }
     }
 
+    if (path === "/favicon.ico")
+      return Response.redirect(new URL("/favicon.svg", url).toString(), 302);
     const res = await env.ASSETS.fetch(request);
     const headers = new Headers(res.headers);
     headers.set("X-Content-Type-Options", "nosniff");
     headers.set("Referrer-Policy", "strict-origin-when-cross-origin");
+    headers.set("Strict-Transport-Security", "max-age=31536000; includeSubDomains");
+    headers.set("X-Frame-Options", "DENY");
+    headers.set("Cross-Origin-Opener-Policy", "same-origin");
+    headers.set("Permissions-Policy", "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()");
+    headers.set("Content-Security-Policy",
+      "default-src 'self'; script-src 'self' 'unsafe-inline'; " +
+      "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; " +
+      "font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data:; " +
+      "connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; " +
+      "frame-ancestors 'none'; upgrade-insecure-requests");
     if (path === "/" || path.endsWith(".html")) headers.set("Cache-Control", "no-cache");
     return new Response(res.body, { status: res.status, headers });
   },

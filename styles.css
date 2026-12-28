@@ -268,7 +268,7 @@ html[data-theme="light"] .warn{color:#b3261e}
   .icon-btn{width:34px;height:34px}
 }
 /*mobile-fix-batch4: keep Log in + Try it free fully on-screen at 320px*/
-@media (max-width:380px){.brand-name{display:none}.nav{gap:8px;padding:12px}.nav-actions{gap:6px}}
+@media (max-width:460px){.brand-name{display:none}.nav{gap:8px;padding:12px}.nav-actions{gap:6px}}
 
 /* ===== REDESIGN 2026-12-28 · Terminal / data-grid mint (HumanForge: Retro Terminal) =====
    Mono display, ruled data grid, command-line framing. Dark = terminal,
