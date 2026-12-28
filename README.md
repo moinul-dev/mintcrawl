@@ -8,6 +8,8 @@ MCP server for Claude, ChatGPT, Cursor and any MCP client.
 
 **Portfolio:** https://moinulstudio.xyz · **More tools:** [TrioForge AI](https://trioforge.moinulstudio.xyz) — 3-agent AI SEO team (free audit), also an [Agensi agent skill](https://www.agensi.io/creators/moinul).
 
+**Agent skill:** [MintCrawl Pro Toolkit on Agensi ($12)](https://www.agensi.io/skills/mintcrawl-pro-toolkit) — batch scraping, extraction schemas and delivery templates for AI agents. Free starter: [MintCrawl Scrape Starter](https://www.agensi.io/skills/mintcrawl-scrape-starter).
+
 ## Tools
 
 | Tool | Endpoint | What it does |
