@@ -10,7 +10,7 @@
 <meta property="og:site_name" content="MintCrawl">
 <meta property="og:title" content="Dashboard — MintCrawl">
 <meta property="og:description" content="MintCrawl dashboard: credits, API keys and usage history.">
-<meta property="og:image" content="https://mintcrawl.pages.dev/og-image.png">
+<meta property="og:image" content="https://mintcrawl.moinulstudio.xyz/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <script>(function(){var t=localStorage.getItem("mintcrawl-theme");if(!t)t=window.matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.dataset.theme=t;})();</script>
@@ -71,13 +71,13 @@
       <p class="fine-print" id="historyEmpty" hidden>No activity yet — run something in the <a href="index.html#playground">playground</a>.</p>
     </article>
     <article class="card dash-block"><h3>Quick start</h3>
-      <pre class="code-block static"><code>curl -X POST https://mintcrawl.pages.dev/api/scrape \
+      <pre class="code-block static"><code>curl -X POST https://mintcrawl.moinulstudio.xyz/api/scrape \
   -H "Content-Type: application/json" \
   -H "Authorization: Bearer mc_live_YOUR_KEY" \
   -d '{"url": "https://example.com"}'
 
 # MCP for Claude Code:
-claude mcp add --transport http mintcrawl https://mintcrawl.pages.dev/mcp \
+claude mcp add --transport http mintcrawl https://mintcrawl.moinulstudio.xyz/mcp \
   --header "Authorization: Bearer mc_live_YOUR_KEY"</code></pre>
     </article>
   </div>
@@ -95,7 +95,7 @@ claude mcp add --transport http mintcrawl https://mintcrawl.pages.dev/mcp \
     <a href="privacy.html">Privacy</a><a href="terms.html">Terms</a>
     <a href="https://github.com/moinul-dev/mintcrawl" target="_blank" rel="noopener">GitHub</a>
   </nav>
-  <p class="footer-note">Built by <a href="https://moinul-studio.pages.dev" target="_blank" rel="noopener">Moinul Islam</a>. MintCrawl reads public pages only and respects robots.txt. Only scrape content you have the right to use.</p>
+  <p class="footer-note">Built by <a href="https://moinulstudio.xyz" target="_blank" rel="noopener">Moinul Islam</a>. MintCrawl reads public pages only and respects robots.txt. Only scrape content you have the right to use.</p>
 </footer>
 <script src="app.js"></script>
 <script src="dashboard.js"></script>

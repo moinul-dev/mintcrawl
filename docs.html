@@ -6,20 +6,20 @@
 <title>Developers — API & MCP docs — MintCrawl</title>
 <meta name="description" content="MintCrawl API reference: scrape, search, map, crawl, email, extract, batch endpoints, credits, and MCP setup for Claude Code, Cursor and ChatGPT.">
 <meta name="robots" content="index, follow">
-<link rel="canonical" href="https://mintcrawl.pages.dev/docs.html">
+<link rel="canonical" href="https://mintcrawl.moinulstudio.xyz/docs.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="MintCrawl">
 <meta property="og:title" content="Developers — API & MCP docs — MintCrawl">
 <meta property="og:description" content="MintCrawl API reference: scrape, search, map, crawl, email, extract, batch endpoints, credits, and MCP setup for Claude Code, Cursor and ChatGPT.">
-<meta property="og:url" content="https://mintcrawl.pages.dev/docs.html">
-<meta property="og:image" content="https://mintcrawl.pages.dev/og-image.png">
+<meta property="og:url" content="https://mintcrawl.moinulstudio.xyz/docs.html">
+<meta property="og:image" content="https://mintcrawl.moinulstudio.xyz/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="MintCrawl — any website, clean data: scrape, map, crawl and MCP API">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Developers — API & MCP docs — MintCrawl">
 <meta name="twitter:description" content="MintCrawl API reference: scrape, search, map, crawl, email, extract, batch endpoints, credits, and MCP setup for Claude Code, Cursor and ChatGPT.">
-<meta name="twitter:image" content="https://mintcrawl.pages.dev/og-image.png">
+<meta name="twitter:image" content="https://mintcrawl.moinulstudio.xyz/og-image.png">
 <meta name="twitter:image:alt" content="MintCrawl — any website, clean data: scrape, map, crawl and MCP API">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <script>(function(){var t=localStorage.getItem("mintcrawl-theme");if(!t)t=window.matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";document.documentElement.dataset.theme=t;})();</script>
@@ -55,7 +55,7 @@
 <section class="section page-hero"><p class="eyebrow">Developers</p><h1 class="page-title">API &amp; MCP<br>reference.</h1><p class="section-sub">One base URL, JSON in, JSON out. Anonymous calls work with small limits; an API key unlocks your plan's credits and caps.</p></section>
 <section class="section tight prose">
 <h2>Base URL &amp; auth</h2>
-<pre class="code-block static"><code>https://mintcrawl.pages.dev
+<pre class="code-block static"><code>https://mintcrawl.moinulstudio.xyz
 
 # Optional but recommended — your API key from the dashboard:
 Authorization: Bearer mc_live_…</code></pre>
@@ -86,19 +86,19 @@ Batch URLs: 3 · 10 · 25 · 50. Map URLs: 100 · 500 · 1,000 · 1,000.</p>
 <button class="code-tab" data-code="d-python">Python</button>
 <button class="code-tab" data-code="d-node">Node.js</button></div>
 <button class="mini-btn copy-code" type="button">Copy</button>
-<pre class="code-block" id="d-curl"><code>curl -X POST https://mintcrawl.pages.dev/api/scrape \
+<pre class="code-block v1" id="d-curl"><code>curl -X POST https://mintcrawl.moinulstudio.xyz/api/scrape \
   -H "Content-Type: application/json" \
   -H "Authorization: Bearer mc_live_YOUR_KEY" \
   -d '{"url": "https://en.wikipedia.org/wiki/Web_scraping"}'</code></pre>
-<pre class="code-block" id="d-python" hidden><code>import requests
+<pre class="code-block v2" id="d-python" hidden><code>import requests
 
 headers = {"Authorization": "Bearer mc_live_YOUR_KEY"}
-r = requests.post("https://mintcrawl.pages.dev/api/crawl",
+r = requests.post("https://mintcrawl.moinulstudio.xyz/api/crawl",
                   json={"url": "https://docs.example.com", "limit": 10},
                   headers=headers)
 for page in r.json()["pages"]:
     print(page["title"], page["url"])</code></pre>
-<pre class="code-block" id="d-node" hidden><code>const res = await fetch("https://mintcrawl.pages.dev/api/search", {
+<pre class="code-block v3" id="d-node" hidden><code>const res = await fetch("https://mintcrawl.moinulstudio.xyz/api/search", {
   method: "POST",
   headers: {
     "Content-Type": "application/json",
@@ -110,7 +110,7 @@ const data = await res.json();
 console.log(data.results.map(r =&gt; r.url));</code></pre></div>
 
 <h2 id="mcp">MCP server</h2>
-<p>Remote Streamable-HTTP MCP at <code>https://mintcrawl.pages.dev/mcp</code> with tools
+<p>Remote Streamable-HTTP MCP at <code>https://mintcrawl.moinulstudio.xyz/mcp</code> with tools
 <code>mintcrawl_scrape</code>, <code>mintcrawl_search</code>, <code>mintcrawl_map</code>,
 <code>mintcrawl_crawl</code>, <code>mintcrawl_email</code>, <code>mintcrawl_extract</code>,
 <code>mintcrawl_batch</code>. Keyless use works with anonymous limits; add your API key as a
@@ -120,23 +120,23 @@ Bearer header for plan limits.</p>
 <button class="code-tab" data-code="d-cursor">Cursor / VS Code</button>
 <button class="code-tab" data-code="d-chatgpt">ChatGPT</button></div>
 <button class="mini-btn copy-code" type="button">Copy</button>
-<pre class="code-block" id="d-claude"><code># Keyless (small free limits)
-claude mcp add --transport http mintcrawl https://mintcrawl.pages.dev/mcp
+<pre class="code-block v4" id="d-claude"><code># Keyless (small free limits)
+claude mcp add --transport http mintcrawl https://mintcrawl.moinulstudio.xyz/mcp
 
 # With your API key (plan limits + credits)
-claude mcp add --transport http mintcrawl https://mintcrawl.pages.dev/mcp \
+claude mcp add --transport http mintcrawl https://mintcrawl.moinulstudio.xyz/mcp \
   --header "Authorization: Bearer mc_live_YOUR_KEY"</code></pre>
-<pre class="code-block" id="d-cursor" hidden><code>{
+<pre class="code-block v5" id="d-cursor" hidden><code>{
   "mcpServers": {
     "mintcrawl": {
-      "url": "https://mintcrawl.pages.dev/mcp",
+      "url": "https://mintcrawl.moinulstudio.xyz/mcp",
       "headers": { "Authorization": "Bearer mc_live_YOUR_KEY" }
     }
   }
 }</code></pre>
-<pre class="code-block" id="d-chatgpt" hidden><code>In ChatGPT, add a custom connector / MCP server with URL:
+<pre class="code-block v6" id="d-chatgpt" hidden><code>In ChatGPT, add a custom connector / MCP server with URL:
 
-  https://mintcrawl.pages.dev/mcp
+  https://mintcrawl.moinulstudio.xyz/mcp
 
 If your client supports custom headers, add:
   Authorization: Bearer mc_live_YOUR_KEY
@@ -167,7 +167,7 @@ Then ask: "Use MintCrawl to scrape this page and summarise it."</code></pre></di
     <a href="privacy.html">Privacy</a><a href="terms.html">Terms</a>
     <a href="https://github.com/moinul-dev/mintcrawl" target="_blank" rel="noopener">GitHub</a>
   </nav>
-  <p class="footer-note">More tools by Moinul Studio: <a href="https://trioforge-ai.pages.dev" target="_blank" rel="noopener">TrioForge AI</a> — your 3-agent AI SEO team (free audit). Built by <a href="https://moinul-studio.pages.dev" target="_blank" rel="noopener">Moinul Islam</a>. MintCrawl reads public pages only and respects robots.txt. Only scrape content you have the right to use.</p>
+  <p class="footer-note">More tools by Moinul Studio: <a href="https://trioforge.moinulstudio.xyz" target="_blank" rel="noopener">TrioForge AI</a> — your 3-agent AI SEO team (free audit). Built by <a href="https://moinulstudio.xyz" target="_blank" rel="noopener">Moinul Islam</a>. MintCrawl reads public pages only and respects robots.txt. Only scrape content you have the right to use.</p>
 </footer>
 <script src="app.js"></script>
 
