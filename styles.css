@@ -303,3 +303,17 @@ h1{font-weight:600}
 html[data-theme="light"] body{background-image:repeating-linear-gradient(0deg,transparent 0 47px,rgba(12,138,95,.08) 47px 48px)}
 html[data-theme="light"] .playground:before{color:var(--muted)}
 @media(max-width:640px){h1{font-size:2.3rem}.hero-sub{font-size:1.02rem}}
+
+/* WhatsApp + Email contact buttons */
+.contact-actions{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0;box-sizing:border-box;max-width:100%}
+.contact-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 18px;font-weight:700;text-decoration:none;box-sizing:border-box;max-width:100%;transition:transform .15s,background .15s,border-color .15s}
+.contact-btn svg{flex:0 0 auto}
+.contact-btn:focus-visible{outline:3px solid currentColor;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.contact-btn{animation:none;transition:none}.contact-btn:hover{transform:none}}
+.contact-actions{width:100%}
+.footer .contact-btn{border-radius:3px;border:1px solid transparent}
+.footer .contact-wa{background:var(--mint);color:#03251a}
+.footer .contact-wa:hover{background:var(--mint2);transform:translateY(-1px)}
+.footer .contact-mail{background:transparent;color:var(--mint2);border-color:var(--line)}
+.footer .contact-mail:hover{border-color:var(--mint);transform:translateY(-1px)}
+
