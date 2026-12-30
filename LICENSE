@@ -1,0 +1,23 @@
+MintCrawl — Source-Available License
+
+Copyright (c) 2026 Moinul Islam (Moinul Studio)
+
+This source code is made available for learning and personal evaluation.
+You may read, run, and modify it for your own learning and internal use.
+
+You may not, without prior written permission from Moinul Islam:
+- offer MintCrawl, or a substantially similar hosted scraping/API/MCP
+  service based on this code, as a commercial or public service;
+- use the MintCrawl name, branding, logo, or hosted-service identity;
+- redistribute this code as your own product.
+
+The MintCrawl name, branding, and hosted service belong to Moinul Islam.
+Only scrape content you have the right to use, and respect the terms and
+robots.txt of the sites you access.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE, AND NONINFRINGEMENT. IN NO EVENT SHALL
+THE AUTHOR BE LIABLE FOR ANY CLAIM, DAMAGES, OR OTHER LIABILITY ARISING
+FROM, OUT OF, OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
+DEALINGS IN THE SOFTWARE.

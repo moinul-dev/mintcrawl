@@ -1066,18 +1066,25 @@ async function handleAdmin(request, env, action) {
 // ---------- MCP server (Streamable HTTP, stateless JSON-RPC) ----------
 const MCP_TOOLS = [
   { name: "mintcrawl_scrape", description: "Scrape one public web page and return clean Markdown, plain text, title, description, metadata and links. Server-rendered HTML only (no JavaScript rendering).",
+    annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: true },
     inputSchema: { type: "object", properties: { url: { type: "string", description: "The page URL" } }, required: ["url"] } },
   { name: "mintcrawl_search", description: "Search the web and return titles, URLs and snippets. Costs 5 credits with an API key.",
+    annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: true },
     inputSchema: { type: "object", properties: { query: { type: "string" }, limit: { type: "number", description: "Max results (default 8, max 20)" } }, required: ["query"] } },
   { name: "mintcrawl_map", description: "Discover URLs on a website from its sitemap.xml and homepage links (same domain, respects robots.txt).",
+    annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: true },
     inputSchema: { type: "object", properties: { url: { type: "string" }, limit: { type: "number" } }, required: ["url"] } },
   { name: "mintcrawl_crawl", description: "Crawl a website breadth-first (same domain, respects robots.txt) and return clean Markdown per page. Anonymous: 5 pages; free account key: 10; Pro: 50.",
+    annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: true },
     inputSchema: { type: "object", properties: { url: { type: "string" }, limit: { type: "number" } }, required: ["url"] } },
   { name: "mintcrawl_email", description: "Find email addresses publicly listed on one web page (text and mailto links). Single page only.",
+    annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: true },
     inputSchema: { type: "object", properties: { url: { type: "string" } }, required: ["url"] } },
   { name: "mintcrawl_extract", description: "Extract structured data from one page: headings, images, links, social profiles, emails, phones and metadata as JSON.",
+    annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: true },
     inputSchema: { type: "object", properties: { url: { type: "string" } }, required: ["url"] } },
   { name: "mintcrawl_batch", description: "Scrape several URLs in one call. Anonymous: 3 URLs; free key: 10; Pro: 50.",
+    annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: true },
     inputSchema: { type: "object", properties: { urls: { type: "array", items: { type: "string" } } }, required: ["urls"] } },
 ];
 
