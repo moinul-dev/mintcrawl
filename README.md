@@ -1,5 +1,7 @@
 # MintCrawl 🌱
 
+[![M8ven Score](https://m8ven.ai/badge/mcp/moinul-dev-mintcrawl-q9yf7g?v=e650cca10be11413989478f3031c82c6)](https://m8ven.ai/mcp/moinul-dev-mintcrawl-q9yf7g?s=readme)
+
 **Any website. Clean data.**
 
 MintCrawl turns public web pages into clean Markdown your app or AI can use.
